@@ -21,8 +21,10 @@ export default {
       mono: ["'Space Mono'", "monospace"],
     },
     extend: {
-      // Ultra-wide breakpoints so the layout scales up on large LCD / 2K / 4K displays
+      // Extra-small phones (used for progressive reveals like the navbar wordmark)
+      // + ultra-wide breakpoints so the layout scales up on large LCD / 2K / 4K displays
       screens: {
+        xs: "480px",
         wide: "1440px",
         xwide: "1920px",
         uwide: "2560px",

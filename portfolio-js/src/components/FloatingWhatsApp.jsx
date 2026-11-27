@@ -1,27 +1,21 @@
 import { motion } from "framer-motion";
 
 const FloatingWhatsApp = () => {
-  const floatingAnimation = {
-    y: [0, -8, 0],
-    transition: {
-      duration: 3,
-      repeat: Infinity,
-      ease: "easeInOut",
-    },
-  };
-
   return (
     <motion.a
       href="https://wa.me/923116085400"
       target="_blank"
       rel="noopener noreferrer"
-      animate={floatingAnimation}
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-10 h-10 sm:w-13 sm:h-13 rounded-2xl bg-[#8B5E3C] hover:bg-[#764D2E] border border-[#C49A6C]/40 text-white flex items-center justify-center z-[999] shadow-lg transition-all duration-300 backdrop-blur-md"
+      animate={{ y: [0, -6, 0] }}
+      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.94 }}
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0A0A0A] hover:bg-[#262626] border border-white/20 text-white flex items-center justify-center z-[999] shadow-xl transition-colors duration-200"
       title="Chat on WhatsApp (+92 311 6085400)"
       aria-label="WhatsApp Contact"
     >
       <svg
-        className="w-5 h-5 sm:w-6 sm:h-6 fill-current text-[#FFF8F0]"
+        className="w-5 h-5 fill-current text-white"
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
       >

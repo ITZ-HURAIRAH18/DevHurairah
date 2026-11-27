@@ -1,6 +1,14 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  sectionVariants,
+  staggerContainer,
+  fadeInLeft,
+  fadeInRight,
+  scrollTrigger,
+} from "../lib/animations";
 
-const Contact = () => {
+const Contact = ({ prefilledScope }) => {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -13,6 +21,18 @@ const Contact = () => {
   const [submitStatus, setSubmitStatus] = useState(null);
   const [statusMessage, setStatusMessage] = useState("");
   const formLoadedAt = useRef(Date.now());
+
+  useEffect(() => {
+    if (prefilledScope) {
+      setFormState((prev) => ({
+        ...prev,
+        subject: `Project Build: ${prefilledScope}`,
+        message:
+          prev.message ||
+          `Hi Abu Hurairah, I'd like to build a project combining: ${prefilledScope}.`,
+      }));
+    }
+  }, [prefilledScope]);
 
   const handleChange = (e) => {
     setFormState({
@@ -50,7 +70,8 @@ const Contact = () => {
 
       setSubmitStatus("success");
       setStatusMessage(
-        data.message || "Message sent successfully! Thank you for reaching out. I'll get back to you soon."
+        data.message ||
+          "Message sent successfully! Thank you for reaching out. I'll get back to you soon."
       );
       setFormState({ name: "", email: "", whatsapp: "", subject: "", message: "", website: "" });
       formLoadedAt.current = Date.now();
@@ -66,46 +87,60 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#FAF7F2] border-t border-[#E8DDD0]">
+    <section id="contact" className="py-20 sm:py-24 bg-white border-t border-[#E5E5E5]">
       <div className="max-w-7xl wide:max-w-[1440px] xwide:max-w-[1840px] uwide:max-w-[2100px] mx-auto px-6 lg:px-12">
         {/* Section Heading */}
-        <div className="flex flex-col items-start gap-3 mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FFF8F0] border border-[#E8DDD0] rounded-full">
-            <span className="w-2 h-2 rounded-full bg-[#8B5E3C]" />
-            <span className="font-mono text-xs font-semibold text-[#8B5E3C] uppercase tracking-wider">
+        <motion.div
+          className="flex flex-col items-start gap-3 mb-14"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={scrollTrigger}
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-full">
+            <span className="w-2 h-2 rounded-full bg-[#0A0A0A]" />
+            <span className="font-mono text-xs font-medium text-[#0A0A0A] uppercase tracking-wider">
               Get In Touch
             </span>
           </div>
-          <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#2D1B0E] tracking-tight">
-            Let&apos;s Build Something <span className="gradient-text font-serif italic font-normal">Extraordinary</span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#0A0A0A] tracking-tight">
+            LET&apos;S BUILD SOMETHING EXTRAORDINARY
           </h2>
-          <div className="w-20 h-1 bg-[#8B5E3C] rounded-full mt-1" />
-        </div>
+          <div className="w-20 h-1 bg-[#0A0A0A] rounded-full mt-1" />
+        </motion.div>
 
-        {/* Split Layout: Left Info (5 cols) & Right Form (7 cols) */}
+        {/* Split Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Heading + Email + Social Links */}
-          <div className="lg:col-span-5 flex flex-col gap-8">
-            <div className="space-y-4">
-              <h3 className="font-heading font-bold text-2xl text-[#2D1B0E]">
+          {/* Left Column */}
+          <motion.div
+            className="lg:col-span-5 flex flex-col gap-8"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={scrollTrigger}
+          >
+            <motion.div variants={fadeInLeft} className="space-y-4">
+              <h3 className="font-heading font-bold text-2xl text-[#0A0A0A]">
                 Have a vision or project in mind?
               </h3>
-              <p className="font-sans text-base text-[#5C4033] leading-relaxed">
+              <p className="font-sans text-base text-[#525252] leading-relaxed">
                 Whether you need a full-stack web application, mobile software, or intelligent AI automation pipelines — I am ready to collaborate.
               </p>
-            </div>
+            </motion.div>
 
             {/* Direct Contact Details */}
-            <div className="space-y-4 pt-4 border-t border-[#E8DDD0]">
+            <motion.div variants={fadeInLeft} className="space-y-4 pt-4 border-t border-[#E5E5E5]">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-[#8B5E3C]/10 border border-[#8B5E3C]/20 text-[#8B5E3C] flex items-center justify-center font-mono text-xs font-bold">
+                <span className="w-9 h-9 rounded-lg bg-[#0A0A0A] text-white flex items-center justify-center font-mono text-xs font-bold">
                   @
                 </span>
                 <div>
-                  <p className="font-mono text-[10px] text-[#8A7560] uppercase tracking-wider">Direct Email</p>
+                  <p className="font-mono text-[10px] text-[#737373] uppercase tracking-wider">
+                    Direct Email
+                  </p>
                   <a
                     href="mailto:abuhurx@gmail.com"
-                    className="font-sans font-semibold text-base text-[#2D1B0E] hover:text-[#8B5E3C] transition-colors"
+                    className="font-sans font-semibold text-base text-[#0A0A0A] hover:underline"
                   >
                     abuhurx@gmail.com
                   </a>
@@ -113,56 +148,68 @@ const Contact = () => {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-[#8B5E3C]/10 border border-[#8B5E3C]/20 text-[#8B5E3C] flex items-center justify-center font-mono text-xs font-bold">
+                <span className="w-9 h-9 rounded-lg bg-[#F5F5F5] border border-[#E5E5E5] text-[#0A0A0A] flex items-center justify-center font-mono text-xs font-bold">
                   ✦
                 </span>
                 <div>
-                  <p className="font-mono text-[10px] text-[#8A7560] uppercase tracking-wider">Location & Timezone</p>
-                  <p className="font-sans font-semibold text-base text-[#2D1B0E]">
+                  <p className="font-mono text-[10px] text-[#737373] uppercase tracking-wider">
+                    Location &amp; Timezone
+                  </p>
+                  <p className="font-sans font-semibold text-base text-[#0A0A0A]">
                     Pakistan (UTC+5) · Available Worldwide
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Social Link Buttons */}
-            <div className="pt-4 border-t border-[#E8DDD0] space-y-3">
-              <p className="font-mono text-xs text-[#8A7560] uppercase tracking-wider font-semibold">
-                Social Networks:
+            <motion.div variants={fadeInLeft} className="pt-4 border-t border-[#E5E5E5] space-y-3">
+              <p className="font-mono text-xs text-[#737373] uppercase tracking-wider font-medium">
+                Social Networks
               </p>
               <div className="flex flex-wrap gap-3">
-                <a
+                <motion.a
                   href="https://github.com/itz-hurairah18"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-outline-brown text-xs px-5 py-2.5 rounded-lg"
+                  className="px-5 py-2.5 rounded-lg bg-white border border-[#D4D4D4] hover:border-[#0A0A0A] text-[#0A0A0A] font-mono text-xs uppercase tracking-wider font-medium no-underline transition-colors"
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
                 >
                   GitHub ↗
-                </a>
-                <a
+                </motion.a>
+                <motion.a
                   href="https://www.linkedin.com/in/muhammad-abu-hurairah-988ba1303/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-outline-brown text-xs px-5 py-2.5 rounded-lg"
+                  className="px-5 py-2.5 rounded-lg bg-white border border-[#D4D4D4] hover:border-[#0A0A0A] text-[#0A0A0A] font-mono text-xs uppercase tracking-wider font-medium no-underline transition-colors"
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
                 >
                   LinkedIn ↗
-                </a>
+                </motion.a>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          {/* Right Column: Clean Contact Form Card */}
-          <div className="lg:col-span-7 xwide:max-w-[860px] xwide:ml-auto">
-            <div className="warm-card p-5 sm:p-8 sm:p-10 rounded-2xl border border-[#E8DDD0] shadow-warm">
-              <h3 className="font-heading font-bold text-2xl text-[#2D1B0E] mb-2">
+          {/* Right Column: Contact Form */}
+          <motion.div
+            className="lg:col-span-7 xwide:max-w-[860px] xwide:ml-auto"
+            variants={fadeInRight}
+            initial="hidden"
+            whileInView="visible"
+            viewport={scrollTrigger}
+          >
+            <div className="bg-[#FAFAFA] p-6 sm:p-10 rounded-2xl border border-[#E5E5E5] shadow-sm">
+              <h3 className="font-heading font-bold text-2xl text-[#0A0A0A] mb-2">
                 Send a Message
               </h3>
-              <p className="font-sans text-xs text-[#8A7560] mb-8">
+              <p className="font-sans text-xs text-[#737373] mb-8">
                 Fill out the form below and I will get back to you within 24 hours.
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Honeypot: visually hidden from humans */}
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Honeypot */}
                 <div
                   aria-hidden="true"
                   style={{
@@ -190,7 +237,7 @@ const Contact = () => {
                 <input type="hidden" name="timestamp" value={formLoadedAt.current} />
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#2D1B0E] font-semibold mb-2">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#0A0A0A] font-medium mb-2">
                     Your Name
                   </label>
                   <input
@@ -200,12 +247,12 @@ const Contact = () => {
                     onChange={handleChange}
                     placeholder="Enter your name"
                     required
-                    className="w-full px-4 py-3.5 bg-[#FAF7F2] border border-[#E8DDD0] rounded-xl font-sans text-sm text-[#2D1B0E] focus:outline-none focus:border-[#8B5E3C] focus:ring-2 focus:ring-[#8B5E3C]/20 transition-all placeholder-[#8A7560]"
+                    className="w-full px-4 py-3.5 bg-white border border-[#E5E5E5] rounded-xl font-sans text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/10 transition-all placeholder-[#A3A3A3]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#2D1B0E] font-semibold mb-2">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#0A0A0A] font-medium mb-2">
                     Your Email Address
                   </label>
                   <input
@@ -215,13 +262,13 @@ const Contact = () => {
                     onChange={handleChange}
                     placeholder="name@example.com"
                     required
-                    className="w-full px-4 py-3.5 bg-[#FAF7F2] border border-[#E8DDD0] rounded-xl font-sans text-sm text-[#2D1B0E] focus:outline-none focus:border-[#8B5E3C] focus:ring-2 focus:ring-[#8B5E3C]/20 transition-all placeholder-[#8A7560]"
+                    className="w-full px-4 py-3.5 bg-white border border-[#E5E5E5] rounded-xl font-sans text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/10 transition-all placeholder-[#A3A3A3]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#2D1B0E] font-semibold mb-2">
-                    WhatsApp Number <span className="text-[#8A7560] normal-case">(optional)</span>
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#0A0A0A] font-medium mb-2">
+                    WhatsApp Number <span className="text-[#737373] normal-case">(optional)</span>
                   </label>
                   <input
                     type="tel"
@@ -229,12 +276,12 @@ const Contact = () => {
                     value={formState.whatsapp}
                     onChange={handleChange}
                     placeholder="+92 300 0000000"
-                    className="w-full px-4 py-3.5 bg-[#FAF7F2] border border-[#E8DDD0] rounded-xl font-sans text-sm text-[#2D1B0E] focus:outline-none focus:border-[#8B5E3C] focus:ring-2 focus:ring-[#8B5E3C]/20 transition-all placeholder-[#8A7560]"
+                    className="w-full px-4 py-3.5 bg-white border border-[#E5E5E5] rounded-xl font-sans text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/10 transition-all placeholder-[#A3A3A3]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#2D1B0E] font-semibold mb-2">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#0A0A0A] font-medium mb-2">
                     Subject
                   </label>
                   <input
@@ -244,12 +291,12 @@ const Contact = () => {
                     onChange={handleChange}
                     placeholder="Project inquiry, Collaboration, etc."
                     required
-                    className="w-full px-4 py-3.5 bg-[#FAF7F2] border border-[#E8DDD0] rounded-xl font-sans text-sm text-[#2D1B0E] focus:outline-none focus:border-[#8B5E3C] focus:ring-2 focus:ring-[#8B5E3C]/20 transition-all placeholder-[#8A7560]"
+                    className="w-full px-4 py-3.5 bg-white border border-[#E5E5E5] rounded-xl font-sans text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/10 transition-all placeholder-[#A3A3A3]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs uppercase tracking-wider text-[#2D1B0E] font-semibold mb-2">
+                  <label className="block font-mono text-xs uppercase tracking-wider text-[#0A0A0A] font-medium mb-2">
                     Your Message
                   </label>
                   <textarea
@@ -259,14 +306,16 @@ const Contact = () => {
                     onChange={handleChange}
                     placeholder="Tell me about your project details, timeline, or scope..."
                     required
-                    className="w-full px-4 py-3.5 bg-[#FAF7F2] border border-[#E8DDD0] rounded-xl font-sans text-sm text-[#2D1B0E] focus:outline-none focus:border-[#8B5E3C] focus:ring-2 focus:ring-[#8B5E3C]/20 transition-all placeholder-[#8A7560] resize-none"
+                    className="w-full px-4 py-3.5 bg-white border border-[#E5E5E5] rounded-xl font-sans text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/10 transition-all placeholder-[#A3A3A3] resize-none"
                   />
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn-brown w-full py-4 text-sm font-bold rounded-xl shadow-warm hover:shadow-warm-hover disabled:opacity-50"
+                  className="w-full py-4 bg-[#0A0A0A] hover:bg-[#262626] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-xl shadow-md transition-colors disabled:opacity-50 cursor-pointer border-0"
+                  whileHover={{ scale: 1.01, y: -1 }}
+                  whileTap={{ scale: 0.99 }}
                 >
                   {isSubmitting ? (
                     <span className="inline-flex items-center gap-2">
@@ -276,21 +325,33 @@ const Contact = () => {
                   ) : (
                     "Send Message ↗"
                   )}
-                </button>
+                </motion.button>
 
-                {submitStatus === "success" && (
-                  <div className="p-4 bg-[#8B5E3C]/10 border border-[#8B5E3C] rounded-xl text-[#8B5E3C] font-mono text-xs font-semibold text-center">
-                    {statusMessage}
-                  </div>
-                )}
-                {submitStatus === "error" && (
-                  <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 font-mono text-xs font-semibold text-center">
-                    {statusMessage}
-                  </div>
-                )}
+                <AnimatePresence mode="wait">
+                  {submitStatus === "success" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="p-4 bg-[#F5F5F5] border border-[#0A0A0A] rounded-xl text-[#0A0A0A] font-mono text-xs font-semibold text-center"
+                    >
+                      {statusMessage}
+                    </motion.div>
+                  )}
+                  {submitStatus === "error" && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 font-mono text-xs font-semibold text-center"
+                    >
+                      {statusMessage}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </form>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

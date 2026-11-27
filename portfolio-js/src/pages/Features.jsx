@@ -1,3 +1,12 @@
+import { motion } from "framer-motion";
+import {
+  sectionVariants,
+  staggerContainer,
+  fadeInUp,
+  scrollTrigger,
+  scrollTriggerEager,
+} from "../lib/animations";
+
 const Features = () => {
   const features = [
     {
@@ -51,64 +60,80 @@ const Features = () => {
   ];
 
   return (
-    <section id="features" className="py-16 sm:py-24 bg-[#FAF7F2] border-t border-[#E8DDD0] relative">
+    <section id="features" className="py-20 sm:py-24 bg-white border-t border-[#E5E5E5] relative">
       <div className="max-w-7xl wide:max-w-[1440px] xwide:max-w-[1840px] uwide:max-w-[2100px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Section Heading */}
-        <div className="flex flex-col items-start gap-2.5 mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 bg-[#FFF8F0] border border-[#E8DDD0] rounded-full shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#8B5E3C] animate-pulse" />
-            <span className="font-mono text-[11px] sm:text-xs font-bold text-[#8B5E3C] uppercase tracking-wider">
+        <motion.div
+          className="flex flex-col items-start gap-2.5 mb-10 sm:mb-16"
+          variants={sectionVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={scrollTrigger}
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#FAFAFA] border border-[#E5E5E5] rounded-full shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-[#0A0A0A]" />
+            <span className="font-mono text-[11px] sm:text-xs font-medium text-[#0A0A0A] uppercase tracking-wider">
               Core Competencies
             </span>
           </div>
-          <h2 className="font-heading font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#2D1B0E] tracking-tight">
-            Engineering <span className="gradient-text font-serif italic font-normal">Capabilities & Features</span>
+          <h2 className="font-heading font-extrabold text-3xl sm:text-5xl text-[#0A0A0A] tracking-tight">
+            CAPABILITIES &amp; FEATURES
           </h2>
-          <div className="w-20 sm:w-24 h-1 sm:h-1.5 bg-gradient-to-r from-[#8B5E3C] to-[#C49A6C] rounded-full mt-1" />
-        </div>
+          <div className="w-20 h-1 bg-[#0A0A0A] rounded-full mt-1" />
+        </motion.div>
 
-        {/* Features 3-Column Responsive Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
+        {/* Features Grid */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={scrollTriggerEager}
+        >
           {features.map((feature, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className="warm-card p-5 sm:p-8 rounded-2xl border border-[#E8DDD0] hover:border-[#8B5E3C] shadow-sm hover:shadow-warm transition-all duration-300 flex flex-col justify-between group"
+              variants={fadeInUp}
+              className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E5E5] hover:border-[#0A0A0A]/40 shadow-sm flex flex-col justify-between group"
+              whileHover={{
+                y: -5,
+                boxShadow: "0 18px 40px -12px rgba(0, 0, 0, 0.1)",
+              }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
               <div>
-                {/* Header Row: Code Number + Badge */}
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E8DDD0]">
-                  <span className="font-mono text-[11px] font-bold text-[#8B5E3C] bg-[#8B5E3C]/10 px-2.5 py-0.5 rounded-md border border-[#8B5E3C]/20">
-                    FEATURE // {feature.code}
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E5E5E5]">
+                  <span className="font-mono text-[11px] font-semibold text-[#0A0A0A] bg-[#F5F5F5] px-2.5 py-0.5 rounded-md border border-[#E5E5E5]">
+                    {feature.code}
                   </span>
-                  <span className="w-2 h-2 rounded-full bg-[#C49A6C]" />
+                  <span className="w-2 h-2 rounded-full bg-[#0A0A0A]/30 group-hover:bg-[#0A0A0A] transition-colors" />
                 </div>
 
-                <h3 className="font-heading font-bold text-lg sm:text-xl text-[#2D1B0E] group-hover:text-[#8B5E3C] transition-colors mb-1">
+                <h3 className="font-heading font-bold text-lg sm:text-xl text-[#0A0A0A] mb-1">
                   {feature.title}
                 </h3>
-                <p className="font-mono text-xs font-semibold text-[#8B5E3C] uppercase tracking-wider mb-3">
+                <p className="font-mono text-[11px] font-medium text-[#737373] uppercase tracking-wider mb-3">
                   {feature.subtitle}
                 </p>
 
-                <p className="font-sans text-xs text-[#5C4033] leading-relaxed mb-4 sm:mb-6">
+                <p className="font-sans text-xs sm:text-sm text-[#525252] leading-relaxed mb-5">
                   {feature.description}
                 </p>
               </div>
 
-              {/* Bottom Supporting Tech Tags */}
-              <div className="flex flex-wrap gap-1 pt-3 border-t border-[#E8DDD0]">
+              <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#E5E5E5]">
                 {feature.tags.map((tag, tIdx) => (
                   <span
                     key={tIdx}
-                    className="font-mono text-[10px] px-2 py-0.5 bg-[#FAF7F2] text-[#2D1B0E] border border-[#E8DDD0] rounded-md font-semibold"
+                    className="font-mono text-[10px] px-2 py-0.5 bg-[#FAFAFA] text-[#171717] border border-[#E5E5E5] rounded-md font-medium"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

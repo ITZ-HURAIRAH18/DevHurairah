@@ -1,4 +1,13 @@
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import {
+  heroHeading,
+  heroBadge,
+  heroTerminal,
+  fadeInUp,
+  staggerContainer,
+  scrollTrigger,
+} from "../lib/animations";
 
 const Home = () => {
   const roles = [
@@ -41,50 +50,74 @@ const Home = () => {
     >
       <div className="max-w-7xl wide:max-w-[1440px] xwide:max-w-[1840px] uwide:max-w-[2100px] mx-auto w-full px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center z-10">
         {/* Left Content Column (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col items-start gap-4 sm:gap-5">
+        <motion.div
+          className="lg:col-span-7 flex flex-col items-start gap-4 sm:gap-5"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
           {/* Greeting Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FFF8F0] border border-[#E8DDD0] rounded-full shadow-sm">
+          <motion.div
+            variants={heroBadge}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#FFF8F0] border border-[#E8DDD0] rounded-full shadow-sm"
+          >
             <span className="w-2 h-2 rounded-full bg-[#8B5E3C] animate-pulse" />
             <span className="font-mono text-xs font-semibold text-[#8B5E3C] tracking-wide uppercase">
               Assalamu Alaikum
             </span>
-          </div>
+          </motion.div>
 
           {/* Heading with Large Bold Name & Gradient Accent */}
-          <div className="space-y-1">
+          <motion.div variants={heroHeading} className="space-y-1">
             <p className="font-mono text-xs sm:text-sm tracking-widest text-[#8A7560] uppercase font-medium">
               Software & AI Systems Engineer
             </p>
             <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.05] text-[#2D1B0E]">
               ABU <span className="gradient-text font-serif italic font-normal">HURAIRAH</span>
             </h1>
-          </div>
+          </motion.div>
 
           {/* Dynamic Role Typing Display */}
-          <div className="h-8 sm:h-9 flex items-center">
+          <motion.div variants={fadeInUp} className="h-8 sm:h-9 flex items-center">
             <span className="font-mono text-base sm:text-lg lg:text-xl font-bold text-[#8B5E3C]">
               {displayText}
               <span className="animate-pulse border-r-2 border-[#8B5E3C] ml-1">&nbsp;</span>
             </span>
-          </div>
+          </motion.div>
 
           {/* Short Bio */}
-          <p className="font-sans text-sm sm:text-base text-[#5C4033] leading-relaxed max-w-2xl font-normal">
+          <motion.p
+            variants={fadeInUp}
+            className="font-sans text-sm sm:text-base text-[#5C4033] leading-relaxed max-w-2xl font-normal"
+          >
             Building scalable full-stack web applications and intelligent <strong>AI automation workflows</strong>. Specializing in React, Node.js, Python, n8n, and LLM agent integration to automate complexity and solve real-world problems.
-          </p>
+          </motion.p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#projects" className="btn-brown text-xs sm:text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg">
+          <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-3 pt-1">
+            <motion.a
+              href="#projects"
+              className="btn-brown text-xs sm:text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+            >
               View Projects ↘
-            </a>
-            <a href="#contact" className="btn-outline-brown text-xs sm:text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg">
+            </motion.a>
+            <motion.a
+              href="#contact"
+              className="btn-outline-brown text-xs sm:text-sm px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+            >
               Get In Touch ↗
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
 
           {/* Social Links Row */}
-          <div className="flex items-center gap-4 sm:gap-6 pt-3 border-t border-[#E8DDD0]/70 w-full max-w-md">
+          <motion.div
+            variants={fadeInUp}
+            className="flex items-center gap-4 sm:gap-6 pt-3 border-t border-[#E8DDD0]/70 w-full max-w-md"
+          >
             <span className="font-mono text-[11px] uppercase tracking-widest text-[#8A7560]">
               Connect:
             </span>
@@ -114,12 +147,22 @@ const Home = () => {
                 Email ↗
               </a>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Right Column (5 cols) — Animated Code Terminal Mockup Card */}
-        <div className="lg:col-span-5 w-full">
-          <div className="warm-card p-4 sm:p-5 rounded-2xl relative border border-[#E8DDD0] shadow-warm">
+        <motion.div
+          className="lg:col-span-5 w-full"
+          variants={heroTerminal}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.div
+            className="warm-card p-4 sm:p-5 rounded-2xl relative border border-[#E8DDD0] shadow-warm"
+            whileHover={{ y: -4, boxShadow: "0 22px 45px -10px rgba(45, 27, 14, 0.12)" }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            style={{ transformStyle: "preserve-3d" }}
+          >
             {/* Terminal Header Chrome */}
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E8DDD0]">
               <div className="flex items-center gap-2">
@@ -171,8 +214,8 @@ const Home = () => {
                 ● Active
               </span>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,43 +1,35 @@
 import { useEffect, useState, useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import Preloader from "./components/Preloader";
-import MarqueeTicker from "./components/MarqueeTicker";
 import Navbar from "./components/Navbar";
+import StrideShowcase from "./components/StrideShowcase";
+import Projects from "./pages/Projects";
+import Freelance from "./pages/Freelance";
+import Skills from "./pages/Skills";
+import Features from "./pages/Features";
+import Experience from "./pages/Experience";
+import ScopeBuilder from "./components/ScopeBuilder";
+import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
-import Home from "./pages/Home";
-import Skills from "./pages/Skills";
-import Features from "./pages/Features";
-import Projects from "./pages/Projects";
-import Freelance from "./pages/Freelance";
-import Experience from "./pages/Experience";
-import Contact from "./pages/Contact";
 
 import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState("home");
+  const [activePillarIndex, setActivePillarIndex] = useState(0);
+  const [prefilledScope, setPrefilledScope] = useState("");
   const mainRef = useRef(null);
 
-  // Scroll reveal with IntersectionObserver
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    const revealElements = document.querySelectorAll(".reveal");
-    revealElements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
+  // Smooth scroll progress bar at top
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   // Active section tracking for navbar
   useEffect(() => {
@@ -50,49 +42,58 @@ function App() {
           }
         });
       },
-      { threshold: 0.3, rootMargin: "-80px 0px -50% 0px" }
+      { threshold: 0.2, rootMargin: "-80px 0px -55% 0px" }
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-page font-sans antialiased overflow-x-hidden">
+    <div className="relative flex min-h-screen flex-col bg-white text-[#0A0A0A] font-sans antialiased overflow-x-hidden">
       {/* Preloader overlay */}
       {loading && <Preloader onComplete={() => setLoading(false)} />}
-      
+
+      {/* Minimal Black Scroll Progress Bar */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#0A0A0A] z-[60] origin-left"
+        style={{ scaleX }}
+      />
+
       {/* Custom Cursor */}
       <CustomCursor />
 
-      {/* Marquee Ticker Strip */}
-      <MarqueeTicker />
-
-      {/* Sticky Navbar */}
+      {/* Adaptive Frosted Pill Navbar */}
       <Navbar activeSection={activeSection} />
 
-      {/* Main Content */}
+      {/* Main Content — 100% Native Smooth Scrolling */}
       <main className="flex-1" ref={mainRef}>
-        <section id="home" className="reveal is-visible">
-          <Home />
-        </section>
-        <section id="skills" className="reveal">
-          <Skills />
-        </section>
-        <section id="features" className="reveal">
-          <Features />
-        </section>
-        <section id="projects" className="reveal">
-          <Projects />
-        </section>
-        <section id="freelance" className="reveal">
-          <Freelance />
-        </section>
-        <section id="experience" className="reveal">
-          <Experience />
-        </section>
-        <section id="contact" className="reveal">
-          <Contact />
-        </section>
+        {/* Hero 3D Showcase */}
+        <StrideShowcase
+          activePillarIndex={activePillarIndex}
+          onPillarChange={setActivePillarIndex}
+        />
+
+        {/* Featured Projects with 3D Tilt Cards */}
+        <Projects />
+
+        {/* Freelance Client Build */}
+        <Freelance />
+
+        {/* Skills & Capabilities */}
+        <Skills />
+        <Features />
+
+        {/* Career Experience */}
+        <Experience />
+
+        {/* Interactive 3-Module Scope Builder */}
+        <ScopeBuilder
+          activePillarIndex={activePillarIndex}
+          onStartProject={(scope) => setPrefilledScope(scope)}
+        />
+
+        {/* Contact Form */}
+        <Contact prefilledScope={prefilledScope} />
       </main>
 
       {/* Footer */}
@@ -100,7 +101,7 @@ function App() {
 
       {/* Floating WhatsApp Button */}
       <FloatingWhatsApp />
-      
+
       {/* Vercel Analytics */}
       <Analytics />
     </div>
