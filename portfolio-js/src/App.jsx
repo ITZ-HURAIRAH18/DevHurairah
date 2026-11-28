@@ -31,21 +31,54 @@ function App() {
     restDelta: 0.001,
   });
 
-  // Active section tracking for navbar
+  // Active section tracking for navbar.
+  // NOTE: a threshold-based IntersectionObserver silently skips any section taller
+  // than the observer's root band (Projects, Skills, Experience) — such a section
+  // can never reach the intersection ratio, so it never becomes active. Tracking
+  // scroll position instead picks the last section whose top has passed the
+  // navbar line, which is reliable no matter how tall a section is.
   useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: "-80px 0px -55% 0px" }
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    // Every section id, in document order.
+    const SECTION_IDS = [
+      "home",
+      "projects",
+      "freelance",
+      "skills",
+      "features",
+      "experience",
+      "range",
+      "contact",
+    ];
+    const NAVBAR_LINE = 88; // px from the top — just below the fixed navbar
+
+    const updateActive = () => {
+      let current = SECTION_IDS[0];
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= NAVBAR_LINE) {
+          current = id;
+        }
+      }
+
+      // Always land on the last section once the page is scrolled to the bottom
+      // (guard on scrollY so a non-scrollable page still reports "home")
+      const atBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 4;
+      if (atBottom) current = SECTION_IDS[SECTION_IDS.length - 1];
+
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, []);
 
   return (

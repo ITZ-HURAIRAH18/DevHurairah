@@ -861,13 +861,17 @@
   .proj-card:nth-child(9) { transition-delay: 0.64s; }
   .proj-card:nth-child(10) { transition-delay: 0.72s; }
 
-  /* Custom cursor - two layer system */
+  /* Custom cursor - two layer system
+     Uses mix-blend-mode: difference with a white base so the cursor inverts
+     against whatever is behind it — black over the light theme, white over the
+     dark #range section and over project screenshots. Never brown. */
   .cursor-dot {
     position: fixed;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #A0714F;
+    background: #ffffff;
+    mix-blend-mode: difference;
     pointer-events: none;
     z-index: 9999;
     transform: translate(-50%, -50%);
@@ -878,7 +882,8 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    border: 1px solid rgba(160,113,79,0.4);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    mix-blend-mode: difference;
     pointer-events: none;
     z-index: 9998;
     transform: translate(-50%, -50%);
