@@ -105,8 +105,8 @@ const Skills = () => {
               >
                 <img
                   src="/picture.png"
-                  alt="Muhammad Abu Hurairah"
-                  className="w-full h-[320px] sm:h-[420px] xwide:h-[480px] object-cover object-[center_top] grayscale-[15%] hover:grayscale-0 transition-all duration-700"
+                  alt="Muhammad Abu Hurairah — Remote Full-Stack Developer & AI Automation Engineer"
+                  className="w-full h-[320px] sm:h-[420px] xwide:h-[480px] object-cover object-[center_top] transition-all duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-white space-y-0.5">
@@ -139,7 +139,7 @@ const Skills = () => {
               variants={fadeInUp}
               className="font-sans text-xs sm:text-base text-[#525252] leading-relaxed max-w-3xl"
             >
-              I am a Full-Stack Developer and AI Automation Engineer based in Pakistan. My engineering experience spans web applications, mobile platforms, cross-platform desktop software, and custom <strong className="text-[#0A0A0A]">AI automation workflows</strong>.
+              I am a <strong className="text-[#0A0A0A]">Remote Full-Stack Developer &amp; AI Automation Engineer</strong> partnering with startups and businesses across the <strong className="text-[#0A0A0A]">USA, Europe, UK, and Australia</strong>. My engineering work spans SaaS web applications, mobile platforms, desktop software, and custom <strong className="text-[#0A0A0A]">AI automation workflows</strong>.
             </motion.p>
             <motion.p
               variants={fadeInUp}

@@ -17,8 +17,8 @@ const Footer = () => {
           <div className="flex items-center gap-3.5">
             <motion.img
               src="/picture.png"
-              alt="Muhammad Abu Hurairah"
-              className="w-11 h-11 rounded-full object-cover border border-white/30 shadow-md shrink-0 grayscale-[20%]"
+              alt="Muhammad Abu Hurairah — Remote Full-Stack Developer & AI Automation Engineer"
+              className="w-11 h-11 rounded-full object-cover border border-white/30 shadow-md shrink-0"
               whileHover={{ scale: 1.08 }}
               transition={{ type: "spring", stiffness: 300, damping: 15 }}
             />

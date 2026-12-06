@@ -153,10 +153,10 @@ const Contact = ({ prefilledScope }) => {
                 </span>
                 <div>
                   <p className="font-mono text-[10px] text-[#737373] uppercase tracking-wider">
-                    Location &amp; Timezone
+                    Remote Availability
                   </p>
                   <p className="font-sans font-semibold text-base text-[#0A0A0A]">
-                    Pakistan (UTC+5) · Available Worldwide
+                    USA · Europe · UK · Australia (UTC+5 · Flexible Overlap)
                   </p>
                 </div>
               </div>
